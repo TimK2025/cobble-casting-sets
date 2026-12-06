@@ -19,3 +19,9 @@ repository's commit, so a card change reaches the game as a commit of its own an
 | R-ropewalk, R-tarstreet, R-harbor, R-city | 28 | Rink signature cards, found only in one Campaign Rink's pool |
 | practice | 24 | The tutorial's first-stage deck |
 | bank | 11 | An overlay: lines and Effects that cards of other sets gain in Bank games |
+
+## Cards from the Card Editor
+
+`node tools/import-my-cards.mjs <my-cards.jsonl>` compares the editor's My cards with the sets and lists what differs;
+`--write` applies it (`--only "Id,Id"` limits it to some cards). Effect lines from the editor are card text only, so
+a card whose lines change keeps its rules Effects and is listed for review: write its `effects` before syncing.
