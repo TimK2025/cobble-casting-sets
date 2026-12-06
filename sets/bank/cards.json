@@ -1,0 +1,13 @@
+[
+ {"id":"Healing","fx":[["bank-triggered","{{lead-rallystart}} On Rally Start, {{draw}} Draw 1."]],"effects":[{"w":"KT","k":"bankDraw","on":"rallyStart","n":1}]},
+ {"id":"Amulet of Protection","fx":[["bank","Your {{block}} Blocks: {{plus}}{{power}}{{power}}"]],"effects":[{"w":"K","k":"bankBuff","role":"block","n":2}]},
+ {"id":"Belt of Giant Strength","fx":[["bank","Your {{pong}} Pucks: {{plus}}{{power}}{{power}}"]],"effects":[{"w":"K","k":"bankBuff","role":"pong","n":2}]},
+ {"id":"Dragon","fx":[["bank-triggered","{{lead-receive}} On Receive, {{optional}} Optional: {{pull}} Pull 2 {{deck}} and {{bank}} Bank 1."]],"effects":[{"w":"KT","k":"bankHoard","on":"receiving","n":2}]},
+ {"id":"Goblin","fx":[["play-optional","{{optional}} Optional: {{bank}} Bank a card from your {{held}} hand."]],"effects":[{"w":"OP","k":"bankDeposit","label":"Bank a card from your hand"}]},
+ {"id":"Skeleton","fx":[["continuous-triggered","When Destroyed, {{bank}} Bank this card instead."]],"effects":[{"w":"WD","k":"bankSave"}]},
+ {"id":"Levitation","fx":[["immediate","If the {{pong}} Puck has a {{modifiers}} Modifier, {{bank}} Bank one of them."]],"effects":[{"w":"IM","k":"bankSteal"}]},
+ {"id":"Ogre","fx":[["continuous","{{plus}}{{power}} for each card in your {{bank}} Bank."]],"effects":[{"w":"C","k":"perBank","n":1}]},
+ {"id":"Fireball","fx":[["play-optional","{{optional}} Optional: Spend 2 {{bank}} Banked cards as {{boost}} Boosts of {{thiscreation}}."],["pong","With 2+ {{boosts}} Boosts, {{unblockable}} Unblockable."]],"effects":[{"w":"OP","k":"spendBoosts","n":2,"label":"Spend 2 Banked cards as Boosts of this Cob"},{"w":"P","k":"unblockable","if":{"boosts":2}}]},
+ {"id":"Haunt","fx":[["bank-triggered","When Revealed by a bank shot, {{destroy}} Destroys the {{pong}} Puck."]],"effects":[{"w":"KR","k":"revealDestroy"}]},
+ {"id":"Mud Pit","fx":[["bank-collide","{{destroy}} Destroys a {{pong}} Puck with {{fire}} Fire."]],"effects":[{"w":"KC","k":"destroys","if":{"against":["fire"]}}]}
+]

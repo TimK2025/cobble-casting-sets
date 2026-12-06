@@ -1,0 +1,13 @@
+{
+ "code": "S1",
+ "name": "Standard S1",
+ "kind": "cards",
+ "realm": "Magic",
+ "level": "Standard",
+ "recipe": [
+  ["Common",32],
+  ["Uncommon",18],
+  ["Rare",8],
+  ["Legendary",2]
+ ]
+}

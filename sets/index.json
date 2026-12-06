@@ -1,0 +1,13 @@
+{
+ "order": [
+  "basic",
+  "T1",
+  "S1",
+  "R-ropewalk",
+  "R-tarstreet",
+  "R-harbor",
+  "R-city",
+  "practice",
+  "bank"
+ ]
+}

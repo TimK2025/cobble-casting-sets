@@ -1,0 +1,38 @@
+{
+ "code": "basic",
+ "name": "Basic (original pool)",
+ "kind": "cards",
+ "realm": "Magic",
+ "level": "Standard",
+ "retired": {
+  "Clone": {
+   "effects": [
+    {
+     "w": "C",
+     "k": "clone"
+    }
+   ]
+  },
+  "Incoming Tides": {
+   "effects": [
+    {
+     "w": "C",
+     "k": "add",
+     "add": {
+      "water": 1
+     },
+     "per": "BOOST"
+    }
+   ]
+  },
+  "Perfect Echo": {
+   "effects": [
+    {
+     "w": "IM",
+     "k": "echo"
+    }
+   ],
+   "art": ["art/perfect-echo.webp",0,0]
+  }
+ }
+}

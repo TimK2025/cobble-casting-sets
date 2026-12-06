@@ -1,0 +1,7 @@
+{
+ "code": "bank",
+ "name": "The Bank (prototype)",
+ "kind": "overlay",
+ "realm": "Magic",
+ "note": "Lines and Effects added to cards of other sets in Bank games only."
+}
