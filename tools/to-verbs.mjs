@@ -31,6 +31,7 @@ export const REWRITE = {
   raiseDead: e => ({ do: 'pull', from: 'discards', n: 5, then: [{ do: 'replace', what: 'the Core', from: 'them', pick: 'choose' }, { do: 'place', what: 'this card', to: 'enhance' }] }),
   summonFamiliar: e => ({ do: 'pull', from: 'deck', n: 5, then: [{ do: 'replace', what: 'the Core', from: 'them', pick: 'choose' }, { do: 'place', what: 'this card', to: 'enhance' }] }),
   scroll: e => ({ do: 'pull', from: 'deck', n: 1, then: [{ do: 'pull', from: 'discards', n: 1 }, { do: 'replace', what: 'any card', from: 'them', pick: 'choose' }, { do: 'place', from: 'them', to: 'boost' }] }),
+  mending: e => ({ do: 'pull', from: 'discards', n: 1, then: [{ do: 'replace', what: 'any card', from: 'them' }] }),
   pullReplace: e => ({ do: 'pull', from: PILE[e.from], n: e.perCard ? { of: 'cardsInThisCob', mul: e.perCard } : e.n, then: [{ do: 'reveal' }, { do: 'replay', from: 'them', use: e.use }] }),
 };
 // kinds that become more than one Effect
