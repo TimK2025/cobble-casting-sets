@@ -21,25 +21,40 @@ export const REWRITE = {
   cerberus: e => ({ do: 'destroy', what: 'the Puck', ifPuck: { missing: ['darkness', 'life'] } }),
   fogDeflect: e => ({ do: 'deflect', if: { boosted: true } }),
   wallDeflect: e => ({ do: 'deflect', if: { withAll: ['earth', 'air', 'fire', 'water'] } }),
+  kraken: e => ({ do: 'discard', who: 'others', n: 1 }),
+  treasure: e => ({ do: 'collect', what: 'this card', if: { core: false } }),
+  lich: e => ({ do: 'remove', what: 'another Modifier', if: { modified: true }, then: [{ do: 'place', from: 'discards', n: { of: 'itsRawPower' } }] }),
+  summonUndead: e => ({ do: 'pull', from: 'discards', n: 5, then: [{ do: 'reveal' }, { do: 'place', from: 'them', with: ['life'], to: 'strengthen' }] }),
+  rapidDecay: e => ({ do: 'remove', what: 'all Modifiers', then: [{ do: 'place', from: 'deck', n: { of: 'removed', mul: 2 }, to: 'boost' }] }),
+  potion: e => ({ do: 'place', from: 'deck', n: 3, if: { with: ['life'] }, then: [{ do: 'remove', what: 'this card' }] }),
+  animate: e => ({ do: 'replace', what: 'the Core', from: 'deck', then: [{ do: 'place', what: 'this card', to: 'strengthen' }] }),
+  raiseDead: e => ({ do: 'pull', from: 'discards', n: 5, then: [{ do: 'replace', what: 'the Core', from: 'them', pick: 'choose' }, { do: 'place', what: 'this card', to: 'enhance' }] }),
+  summonFamiliar: e => ({ do: 'pull', from: 'deck', n: 5, then: [{ do: 'replace', what: 'the Core', from: 'them', pick: 'choose' }, { do: 'place', what: 'this card', to: 'enhance' }] }),
+  scroll: e => ({ do: 'pull', from: 'deck', n: 1, then: [{ do: 'pull', from: 'discards', n: 1 }, { do: 'replace', what: 'any card', from: 'them', pick: 'choose' }, { do: 'place', from: 'them', to: 'boost' }] }),
   pullReplace: e => ({ do: 'pull', from: PILE[e.from], n: e.perCard ? { of: 'cardsInThisCob', mul: e.perCard } : e.n, then: [{ do: 'reveal' }, { do: 'replay', from: 'them', use: e.use }] }),
+};
+// kinds that become more than one Effect
+export const SPLIT = {
+  sword: e => [{ w: e.w, if: { not: { strengthenedWith: ['earth'] } }, do: 'destroy', what: 'this Cob' }, { w: e.w, do: 'remove', what: 'Strengthens', with: ['earth'] }],
 };
 // the settings every Effect keeps, whatever its kind: when, Role, the optional question, condition
 const KEEP = ['w', 'role', 'label', 'if', 'ifPuck'];
 export function rewrite(e) {
+  if (SPLIT[e.k]) return SPLIT[e.k](e);
   if (!REWRITE[e.k]) return e;
   const o = {}; for (const k of KEEP) if (e[k] !== undefined) o[k] = e[k];
   return { ...o, ...REWRITE[e.k](e) };
 }
 if (process.argv[1] && import.meta.url.endsWith(path.basename(process.argv[1]))) {
   const args = process.argv.slice(2), write = args.includes('--write'), kinds = args.filter(a => !a.startsWith('--'));
-  for (const k of kinds) if (!REWRITE[k]) { console.error(`no proven rewrite for ${k}`); process.exit(1); }
+  for (const k of kinds) if (!REWRITE[k] && !SPLIT[k]) { console.error(`no proven rewrite for ${k}`); process.exit(1); }
   const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
   const { order } = JSON.parse(fs.readFileSync(path.join(root, 'sets/index.json'), 'utf8'));
   let n = 0;
   for (const code of order) {
     const f = path.join(root, 'sets', code, 'cards.json'), cards = JSON.parse(fs.readFileSync(f, 'utf8'));
     let changed = false;
-    for (const c of cards) if (c.effects) c.effects = c.effects.map(e => { if (!kinds.includes(e.k)) return e; changed = true; n++; const r = rewrite(e); console.log(`${c.id}: ${JSON.stringify(e)}\n  → ${JSON.stringify(r)}`); return r; });
+    for (const c of cards) if (c.effects) c.effects = c.effects.flatMap(e => { if (!kinds.includes(e.k)) return [e]; changed = true; n++; const r = rewrite(e); console.log(`${c.id}: ${JSON.stringify(e)}\n  → ${JSON.stringify(r)}`); return Array.isArray(r) ? r : [r]; });
     if (changed && write) fs.writeFileSync(f, '[\n' + cards.map(c => ' ' + JSON.stringify(c)).join(',\n') + '\n]\n');
   }
   console.log(`${n} Effects ${write ? 'rewritten' : 'to rewrite (--write to apply)'}`);

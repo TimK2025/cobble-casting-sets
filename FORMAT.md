@@ -61,6 +61,8 @@ Each Effect is `{ w, k, ... }`:
 | boosts: n | this Cob has at least n Boosts |
 | modified / unmodified: true | this Cob has a Modifier / has none |
 | unstrengthened: true | this Cob has no Strengthen |
+| core: true / false | this card is / isn't its Cob's Core |
+| not: {condition} | the condition inside doesn't hold |
 | strengthenedWith: [els] | a Strengthen carries any of them |
 
 `ifPuck` gates a Block's Immediate on the incoming Puck: `has: [els]` (any), `missing: [els]`
@@ -81,15 +83,15 @@ which no card has unique handling (decided 2026-12-08; the audit lists how each 
 | Verb | What it does | Settings |
 |---|---|---|
 | draw | Cards to a hand | `who`, `what` (a named card, e.g. `this card`) or `from` (deck, discards) + `n` |
-| collect | A card to a Collection | `what` |
-| discard | Cards from a hand or the deck to the discards | `what`, `who`, `n` |
-| remove | Cards out of a Cob to the discards | `what` (a Boost, all Modifiers, cards with `els`), `from` (this Cob, the Puck) |
-| place | Cards into a Cob as Strengthen, Enhance or Boost | `from` (deck, discards, hand, Bank, the Puck, them), `to` (slot), `onto` (this Cob, the Puck), `n` |
-| replace | One card in a Cob for another | `what` (this card, the Core, any card, the Puck's Core), `from` |
-| pull | Take cards to use in the chain; unused ones go back | `from`, `n`, `keep` |
+| collect | A card to its player's Collection | `what` (this card) |
+| discard | Cards from a hand or the deck to the discards | `who` (`others`: every other player, each picking their own), `n` |
+| remove | Cards out of a Cob to the discards; taking the Core Destroys the Cob | `what` (this card, another Modifier (the player picks), all Modifiers, Strengthens), `with` (only cards carrying these Elements) |
+| place | Cards into a Cob as Strengthen, Enhance or Boost (no `to`: the player picks each slot) | `from` (deck, discards, them), `to` (slot), `n` (from them: all if left out), `with` (from them: only cards carrying these Elements), or `what: this card` (moves this card into the slot) |
+| replace | One card in a Cob for another | `what` (this card, the Core, any card: the player picks it after the new card), `from` (deck, discards, them), `pick: choose` |
+| pull | Take cards to use in the chain (a second Pull adds to them); unused ones go to the discards | `from`, `n` |
 | reveal | Show cards to every player | `what` (them, …) |
 | peek | Show cards to one player, then they go back | `what`, `who` |
-| destroy | A whole Cob | `what` (the Collider, the Puck, this Cob, both); at the Immediate step today: the Puck, both |
+| destroy | A whole Cob | `what` (the Collider, the Puck, this Cob, both); today: this Cob anywhere, the Puck and both at the Immediate step |
 | replay | Rebuild this Cob | `from` (hand, them), `who` |
 | cobble | Build a new Cob | `from`, `pick` (`random` picks for the player) |
 | redirect | Send the Puck at a player of your choice | at the Immediate step today |
@@ -128,5 +130,6 @@ which no card has unique handling (decided 2026-12-08; the audit lists how each 
 Any count or amount (`n`, `add` values, `v`) may be a plain number or a Number:
 `{ of: <reference>, div?, mul?, round?: "down"|"up", min?, max? }`, where `min` and `max` may themselves be Numbers.
 References: `puckTotalPower`, `colliderTotalPower`, `cardsInThisCob`, `boosts`, `modifiers`, `strengthens`,
-`strengthenElements`, `banked`, `heldCards`. Example (Energy Drain): `{ of: "puckTotalPower", div: 3, round: "down",
+`strengthenElements`, `banked`, `heldCards`, `them` (cards a Pull took), `removed` (cards the last Remove took),
+`itsRawPower` (the card last acted on). Example (Energy Drain): `{ of: "puckTotalPower", div: 3, round: "down",
 max: { of: "cardsInThisCob" } }`. Numbers replace today's `per` and `perCard`.
