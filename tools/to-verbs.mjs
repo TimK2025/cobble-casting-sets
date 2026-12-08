@@ -10,6 +10,17 @@ export const REWRITE = {
   inModify: e => ({ do: 'place', from: PILE[e.from], n: e.n, to: SLOT[e.place] }),
   inReplaceCore: e => ({ do: 'replace', what: 'the Core', from: 'deck' }),
   pullReplaceCard: e => ({ do: 'pull', from: PILE[e.from], n: e.n, then: [{ do: 'replace', what: 'this card', from: 'them', pick: 'choose' }] }),
+  drawReplace: e => ({ do: 'draw', from: 'deck', n: { of: 'cardsInThisCob', mul: e.perCard }, then: [{ do: 'replay' }] }),
+  staff: e => ({ do: 'draw', from: 'deck', n: { of: 'cardsInThisCob' }, then: [{ do: 'replay' }] }),
+  energyDrain: e => ({ do: 'draw', from: 'deck', n: { of: 'puckTotalPower', div: 3, round: 'down', max: { of: 'cardsInThisCob' } }, then: [{ do: 'destroy', what: 'the Puck' }, { do: 'replay' }] }),
+  redirect: e => ({ do: 'redirect' }),
+  deflect: e => ({ do: 'deflect' }),
+  destroyPong: e => ({ do: 'destroy', what: 'the Puck' }),
+  polymorph: e => ({ do: 'destroy', what: 'both' }),
+  commandRedirect: e => ({ do: 'redirect', ifPuck: { has: ['mind'] } }),
+  cerberus: e => ({ do: 'destroy', what: 'the Puck', ifPuck: { missing: ['darkness', 'life'] } }),
+  fogDeflect: e => ({ do: 'deflect', if: { boosted: true } }),
+  wallDeflect: e => ({ do: 'deflect', if: { withAll: ['earth', 'air', 'fire', 'water'] } }),
   pullReplace: e => ({ do: 'pull', from: PILE[e.from], n: e.perCard ? { of: 'cardsInThisCob', mul: e.perCard } : e.n, then: [{ do: 'reveal' }, { do: 'replay', from: 'them', use: e.use }] }),
 };
 // the settings every Effect keeps, whatever its kind: when, Role, the optional question, condition

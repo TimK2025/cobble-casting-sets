@@ -56,13 +56,15 @@ Each Effect is `{ w, k, ... }`:
 | againstAll: [els] | the opposing Cob has all of them |
 | except: [els] | nothing faces this Cob, or the opposing Cob has none of them |
 | with: [els] | this Cob has any of them |
+| withAll: [els] | this Cob has all of them |
 | boosted: true | this Cob has a Boost |
 | boosts: n | this Cob has at least n Boosts |
 | modified / unmodified: true | this Cob has a Modifier / has none |
 | unstrengthened: true | this Cob has no Strengthen |
 | strengthenedWith: [els] | a Strengthen carries any of them |
 
-`ifPuck` gates a Block's Immediate on the incoming Puck: `has: [els]`, `power: n` (at least n), `unblockable: true`.
+`ifPuck` gates a Block's Immediate on the incoming Puck: `has: [els]` (any), `missing: [els]`
+(lacks any of them), `power: n` (at least n), `unblockable: true`.
 
 A list may name a Turning in place of its Elements: `cosmic` (Light, Darkness), `foundational` (Space, Time, Force),
 `alchemical` (Fire, Air, Cold, Water, Earth).
@@ -87,11 +89,11 @@ which no card has unique handling (decided 2026-12-08; the audit lists how each 
 | pull | Take cards to use in the chain; unused ones go back | `from`, `n`, `keep` |
 | reveal | Show cards to every player | `what` (them, …) |
 | peek | Show cards to one player, then they go back | `what`, `who` |
-| destroy | A whole Cob | `what` (the Collider, the Puck, this Cob, both) |
+| destroy | A whole Cob | `what` (the Collider, the Puck, this Cob, both); at the Immediate step today: the Puck, both |
 | replay | Rebuild this Cob | `from` (hand, them), `who` |
 | cobble | Build a new Cob | `from`, `pick` (`random` picks for the player) |
-| redirect | Send the Puck at a player of your choice | |
-| deflect | The Puck careens to another player | |
+| redirect | Send the Puck at a player of your choice | at the Immediate step today |
+| deflect | The Puck careens to another player | at the Immediate step today |
 | bank | A card to a Bank | `what`, `from` |
 | skip | Skip a step of the Rally | `step` (automaticHit, react, immediate, unblockable, collide) |
 
