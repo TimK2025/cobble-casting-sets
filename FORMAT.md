@@ -121,7 +121,21 @@ which no card has unique handling (decided 2026-12-08; the audit lists how each 
   produced: `them` (the cards a pull took), `it` (the card or Cob just acted on), `the Puck`, `the Collider`.
 - **Triggers.** `w` may name an event: `before:<event>` runs before it and may cancel it with `instead: true`
   ("When the Puck would be Destroyed, Redirect it instead"); `after:<event>` runs after it and can't cancel it.
-  Events: destroyed, destroying, redirected, deflected, revealed, rallyStart, receive.
+  The engine runs these moments, always from the point of view of the card's own Cob:
+  | `w` | when | may use `instead` |
+  |---|---|---|
+  | `before:destroyed` | this Cob is about to be Destroyed in a Rally's Collide | yes |
+  | `before:destroying` | this Cob is about to Destroy the Collider | yes |
+  | `before:redirecting` | this Cob is about to Redirect the Puck | yes |
+  | `after:destroyed` | this Cob was Destroyed | no |
+  | `after:destroying` | this Cob Destroyed the Collider | no |
+  | `after:redirected` / `after:deflected` | this Cob (the Puck) was Redirected / Deflected | no |
+
+  Settings a trigger may add: `role` (`pong` or `block`: only when its Cob holds that Role; none means either),
+  `instead: true` (the steps replace the event), `by: 'the Collider'` (only when the Collider caused it),
+  `during: 'pvp'` (only when Power vs Power decided it). A `before:` trigger fires at most once per event.
+  Example, Phoenix: `{ w: 'before:destroyed', role: 'pong', instead: true, do: 'place', from: 'discards', n: 1, to: 'boost', then: [{ do: 'deflect' }] }`.
+  Planned, not yet run: revealed, rallyStart, receive.
 - **Bound values.** A condition can bind what it finds (`with exactly one of …` binds that Element); a later setting
   names it `matching`.
 

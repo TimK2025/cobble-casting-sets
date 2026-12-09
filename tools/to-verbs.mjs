@@ -47,6 +47,13 @@ export const REWRITE = {
   shift: e => ({ is: 'colliderShift', from: e.from, to: e.to }),
   mulStr: e => ({ is: 'strengthenRule', multiply: e.f, els: e.els }),
   noStrElPower: e => ({ is: 'strengthenRule', noElementPower: true }),
+  phoenix: e => ({ w: 'before:destroyed', role: 'pong', instead: true, do: 'place', from: 'discards', n: 1, to: 'boost', then: [{ do: 'deflect' }] }),
+  shield: e => ({ w: 'before:destroying', role: 'block', instead: true, do: 'redirect' }),
+  deathWard: e => ({ w: 'before:destroyed', role: 'block', if: { boosted: true }, instead: true, do: 'remove', what: 'a Boost', then: [{ do: 'draw', what: 'this card' }, { do: 'replay' }] }),
+  eternalFlame: e => ({ w: 'before:destroyed', role: 'block', if: { boosted: true }, do: 'remove', what: 'a Boost', then: [{ do: 'destroy', what: 'the Collider' }] }),
+  bond: e => ({ w: 'after:destroyed', by: 'the Collider', do: 'destroy', what: 'the Collider' }),
+  parry: e => ({ w: 'before:destroyed', role: 'block', during: 'pvp', instead: true, do: 'deflect' }),
+  onDestroys: e => ({ w: 'after:destroying', role: 'block', do: 'place', from: e.from === 'deck' ? 'deck' : 'discards', n: e.n || 1, to: (e.place || 'boo') === 'str' ? 'strengthen' : 'boost' }),
   pullReplace: e => ({ do: 'pull', from: PILE[e.from], n: e.perCard ? { of: 'cardsInThisCob', mul: e.perCard } : e.n, then: [{ do: 'reveal' }, { do: 'replay', from: 'them', use: e.use }] }),
 };
 function perNumber(per, n) {
@@ -60,6 +67,8 @@ function perNumber(per, n) {
 // kinds that become more than one Effect
 export const SPLIT = {
   sword: e => [{ w: e.w, if: { not: { strengthenedWith: ['earth'] } }, do: 'destroy', what: 'this Cob' }, { w: e.w, do: 'remove', what: 'Strengthens', with: ['earth'] }],
+  fog: e => [{ w: 'before:destroying', role: 'block', instead: true, do: 'deflect' }, { w: 'before:redirecting', role: 'block', instead: true, do: 'deflect' }],
+  hydra: e => [{ w: 'after:redirected', role: 'pong', do: 'place', from: 'deck', n: 1, to: 'boost' }, { w: 'after:deflected', role: 'pong', do: 'place', from: 'deck', n: 1, to: 'boost' }],
 };
 // the settings every Effect keeps, whatever its kind: when, Role, the optional question, condition
 const KEEP = ['w', 'role', 'label', 'if', 'ifPuck'];
