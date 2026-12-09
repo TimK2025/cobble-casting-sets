@@ -7,7 +7,7 @@
  {"id":"Skeleton","fx":[["continuous-triggered","When Destroyed, {{bank}} Bank this card instead."]],"effects":[{"w":"WD","k":"bankSave"}]},
  {"id":"Levitation","fx":[["immediate","If the {{pong}} Puck has a {{modifiers}} Modifier, {{bank}} Bank one of them."]],"effects":[{"w":"IM","k":"bankSteal"}]},
  {"id":"Ogre","fx":[["continuous","{{plus}}{{power}} for each card in your {{bank}} Bank."]],"effects":[{"w":"C","k":"perBank","n":1}]},
- {"id":"Fireball","fx":[["play-optional","{{optional}} Optional: Spend 2 {{bank}} Banked cards as {{boost}} Boosts of {{thiscreation}}."],["pong","With 2+ {{boosts}} Boosts, {{unblockable}} Unblockable."]],"effects":[{"w":"OP","k":"spendBoosts","n":2,"label":"Spend 2 Banked cards as Boosts of this Cob"},{"w":"P","k":"unblockable","if":{"boosts":2}}]},
+ {"id":"Fireball","fx":[["play-optional","{{optional}} Optional: Spend 2 {{bank}} Banked cards as {{boost}} Boosts of {{thiscreation}}."],["pong","With 2+ {{boosts}} Boosts, {{unblockable}} Unblockable."]],"effects":[{"w":"OP","k":"spendBoosts","n":2,"label":"Spend 2 Banked cards as Boosts of this Cob"},{"w":"P","if":{"boosts":2},"is":"unblockable"}]},
  {"id":"Haunt","fx":[["bank-triggered","When Revealed by a bank shot, {{destroy}} Destroys the {{pong}} Puck."]],"effects":[{"w":"KR","k":"revealDestroy"}]},
- {"id":"Mud Pit","fx":[["bank-collide","{{destroy}} Destroys a {{pong}} Puck with {{fire}} Fire."]],"effects":[{"w":"KC","k":"destroys","if":{"against":["fire"]}}]}
+ {"id":"Mud Pit","fx":[["bank-collide","{{destroy}} Destroys a {{pong}} Puck with {{fire}} Fire."]],"effects":[{"w":"KC","if":{"against":["fire"]},"do":"destroy","what":"the Collider"}]}
 ]

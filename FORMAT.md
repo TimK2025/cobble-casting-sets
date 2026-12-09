@@ -90,7 +90,7 @@ which no card has unique handling (decided 2026-12-08; the audit lists how each 
 | pull | Take cards to use in the chain (a second Pull adds to them); unused ones go to the discards | `from`, `n` |
 | reveal | Show cards to every player | `what` (them, …) |
 | peek | Show cards to one player, then they go back | `what`, `who` |
-| destroy | A whole Cob | `what` (the Collider, the Puck, this Cob, both); today: this Cob anywhere, the Puck and both at the Immediate step |
+| destroy | A whole Cob | `what` (the Collider, the Puck, this Cob, both); today: the Collider at the Collide (`w` CC, BC, PC; a condition in `if`), this Cob anywhere, the Puck and both at the Immediate step |
 | replay | Rebuild this Cob | `from` (hand, them), `who` |
 | cobble | Build a new Cob | `from`, `pick` (`random` picks for the player) |
 | redirect | Send the Puck at a player of your choice | at the Immediate step today |
@@ -103,14 +103,15 @@ which no card has unique handling (decided 2026-12-08; the audit lists how each 
 | Quality | Meaning | Settings |
 |---|---|---|
 | gains | Elements or Raw Power | `add: {el: n or Number}`, e.g. `{ "darkness": { "of": "boosts" } }` (+1 Darkness for each Boost) |
-| totalPower | Total Power is a Number | `v` (Number), `during` (a step) |
+| totalPower | Total Power is a number or Number (the highest wins) | `v` |
 | unblockable | Can't be Blocked | |
 | firstStrike | Its Collide Effects happen first | |
-| refuses | A verb or quality can't apply to this Cob (Immune is `refuses: destroy`) | `to` |
-| destroyedBy | Destroyed when facing these Elements | `els` |
-| colliderGains / colliderLoses | Changes the opposing Cob's Elements | `el` |
+| refuses | A verb can't apply to this Cob: today `to: destroy` (Immune to the Collider's Destroy) | `to` |
+| destroyedBy | Destroyed at the Collide: by a Collider with the Element `el` (also as soon as this Cob has it itself), or when its `if` holds | `el` |
+| colliderGains / colliderLoses | At the Collide the opposing Cob gains (`n`, default 1) / loses all of an Element | `el`, `n` |
 | colliderShift | The opposing Cob's Element X counts as Y | `from`, `to` |
-| strengthenRule | How Strengthens count | `multiply`, `noElementPower` |
+| strengthenRule | How Strengthens count | `multiply` with `els` (a list or `all`), or `noElementPower: true` |
+| immovable / unstoppable | (engine flags, being folded into triggers) | |
 | copiesEffects | Gains the opposing Cob's Effects of a timing | `from`, `w` |
 | roleIs | Its Effects count as Puck (or Block) Effects | `role` |
 
