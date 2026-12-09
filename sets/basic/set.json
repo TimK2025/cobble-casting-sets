@@ -17,11 +17,12 @@
    "effects": [
     {
      "w": "C",
-     "k": "add",
+     "is": "gains",
      "add": {
-      "water": 1
-     },
-     "per": "BOOST"
+      "water": {
+       "of": "boosts"
+      }
+     }
     }
    ]
   },

@@ -37,14 +37,13 @@ Overlay cards (`kind: overlay`) carry `id` (the card they change), `fx` and `eff
 
 ## Effects
 
-Each Effect is `{ w, k, ... }`:
+Each Effect is `{ w, do, ... }` (a verb), `{ w, is, ... }` (a quality) or, for kinds not yet moved, `{ w, k, ... }`:
 
 - `w` (when): `C` continuous, `P` Puck only, `B` Block only, `CC` continuous and at the Collide, `BC`, `PC`,
   `IN` incoming Puck, `IM` Immediate (Block), `PL` Play, `OP` optional Play, `WD` when Destroyed;
   Bank: `K` while Banked, `KT` Bank trigger (`on`), `KC` Bank Collide, `KR` when Revealed.
-- `k` (kind): what happens, e.g. `add` (with `add: {element: n}` and optionally `per`), `set`, `destroys`,
-  `destroyedBy`, `unblockable`, `redirect`, `deflect`, … The engine refuses a kind it does not know.
-- `per` (for `add`): `BOOST`, `mod`, `str`, `enh`, `shared`, `strAny`, `strEl:<el>`, `oppEl:<el>`, `inh:<el>`.
+- `k` (kind, being retired): e.g. `set`, `destroys`, `destroyedBy`, `unblockable`, … The engine refuses a kind it
+  does not know.
 
 ### Conditions
 
@@ -103,7 +102,7 @@ which no card has unique handling (decided 2026-12-08; the audit lists how each 
 
 | Quality | Meaning | Settings |
 |---|---|---|
-| gains | Elements or Raw Power | `add: {el: Number}` |
+| gains | Elements or Raw Power | `add: {el: n or Number}`, e.g. `{ "darkness": { "of": "boosts" } }` (+1 Darkness for each Boost) |
 | totalPower | Total Power is a Number | `v` (Number), `during` (a step) |
 | unblockable | Can't be Blocked | |
 | firstStrike | Its Collide Effects happen first | |
@@ -130,6 +129,8 @@ which no card has unique handling (decided 2026-12-08; the audit lists how each 
 Any count or amount (`n`, `add` values, `v`) may be a plain number or a Number:
 `{ of: <reference>, div?, mul?, round?: "down"|"up", min?, max? }`, where `min` and `max` may themselves be Numbers.
 References: `puckTotalPower`, `colliderTotalPower`, `cardsInThisCob`, `boosts`, `modifiers`, `strengthens`,
-`strengthenElements`, `banked`, `heldCards`, `them` (cards a Pull took), `removed` (cards the last Remove took),
+`enhances`, `sharedElements` (Elements this Cob and the Collider both have), and with an Element (`el`):
+`structureElements` (the Element in the Core and Strengthens), `colliderElements`, `strengthenElements` (without
+`el`: all the Strengthens' Elements); `banked`, `heldCards`, `them` (cards a Pull took), `removed` (cards the last Remove took),
 `itsRawPower` (the card last acted on). Example (Energy Drain): `{ of: "puckTotalPower", div: 3, round: "down",
-max: { of: "cardsInThisCob" } }`. Numbers replace today's `per` and `perCard`.
+max: { of: "cardsInThisCob" } }`. Numbers replace the old `per` and `perCard`.

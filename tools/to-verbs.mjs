@@ -32,8 +32,18 @@ export const REWRITE = {
   summonFamiliar: e => ({ do: 'pull', from: 'deck', n: 5, then: [{ do: 'replace', what: 'the Core', from: 'them', pick: 'choose' }, { do: 'place', what: 'this card', to: 'enhance' }] }),
   scroll: e => ({ do: 'pull', from: 'deck', n: 1, then: [{ do: 'pull', from: 'discards', n: 1 }, { do: 'replace', what: 'any card', from: 'them', pick: 'choose' }, { do: 'place', from: 'them', to: 'boost' }] }),
   mending: e => ({ do: 'pull', from: 'discards', n: 1, then: [{ do: 'replace', what: 'any card', from: 'them' }] }),
+  // gains: add { el: n } with per → add { el: Number }
+  add: e => ({ is: 'gains', add: Object.fromEntries(Object.entries(e.add).map(([el, n]) => [el, perNumber(e.per, n)])) }),
   pullReplace: e => ({ do: 'pull', from: PILE[e.from], n: e.perCard ? { of: 'cardsInThisCob', mul: e.perCard } : e.n, then: [{ do: 'reveal' }, { do: 'replay', from: 'them', use: e.use }] }),
 };
+function perNumber(per, n) {
+  if (!per) return n;
+  const [k, el] = per.split(':');
+  const ref = { BOOST: { of: 'boosts' }, mod: { of: 'modifiers' }, str: { of: 'strengthens' }, enh: { of: 'enhances' }, strAny: { of: 'strengthenElements' },
+    shared: { of: 'sharedElements' }, inh: { of: 'structureElements', el }, oppEl: { of: 'colliderElements', el }, strEl: { of: 'strengthenElements', el } }[k];
+  if (!ref) throw new Error('unknown per ' + per);
+  return n === 1 ? ref : { ...ref, mul: n };
+}
 // kinds that become more than one Effect
 export const SPLIT = {
   sword: e => [{ w: e.w, if: { not: { strengthenedWith: ['earth'] } }, do: 'destroy', what: 'this Cob' }, { w: e.w, do: 'remove', what: 'Strengthens', with: ['earth'] }],
