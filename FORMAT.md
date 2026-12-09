@@ -37,13 +37,14 @@ Overlay cards (`kind: overlay`) carry `id` (the card they change), `fx` and `eff
 
 ## Effects
 
-Each Effect is `{ w, do, ... }` (a verb), `{ w, is, ... }` (a quality) or, for kinds not yet moved, `{ w, k, ... }`:
+Each Effect is `{ w, do, ... }` (a verb) or `{ w, is, ... }` (a quality). The engine reads nothing else:
 
 - `w` (when): `C` continuous, `P` Puck only, `B` Block only, `CC` continuous and at the Collide, `BC`, `PC`,
   `IN` incoming Puck, `IM` Immediate (Block), `PL` Play, `OP` optional Play, `WD` when Destroyed;
   Bank: `K` while Banked, `KT` Bank trigger (`on`), `KC` Bank Collide, `KR` when Revealed.
-- `k` (kind, being retired): e.g. `set`, `destroys`, `destroyedBy`, `unblockable`, … The engine refuses a kind it
-  does not know.
+- Bank lines: a `KT` trigger names its moment in `on` (rallyStart, receiving); `optional: true` with `label` asks the
+  owner first. `KR` runs when a blind Banked card is Revealed by a bank shot; `WD` is "When Destroyed".
+- The old engine kinds (`k`) are retired: every card is written in verbs and qualities.
 
 ### Conditions
 
@@ -63,6 +64,7 @@ Each Effect is `{ w, do, ... }` (a verb), `{ w, is, ... }` (a quality) or, for k
 | core: true / false | this card is / isn't its Cob's Core |
 | not: {condition} | the condition inside doesn't hold |
 | strengthenedWith: [els] | a Strengthen carries any of them |
+| bankRoom: true | (a Banked card's trigger) its owner's Bank has room |
 
 `ifPuck` gates a Block's Immediate on the incoming Puck: `has: [els]` (any), `missing: [els]`
 (lacks any of them), `power: n` (at least n), `unblockable: true`.
@@ -70,7 +72,7 @@ Each Effect is `{ w, do, ... }` (a verb), `{ w, is, ... }` (a quality) or, for k
 A list may name a Turning in place of its Elements: `cosmic` (Light, Darkness), `foundational` (Space, Time, Force),
 `alchemical` (Fire, Air, Cold, Water, Earth).
 
-## The verb vocabulary (being built)
+## The verb vocabulary
 
 Today each `k` names a piece of engine code, many written for one card. The engine is moving to a fixed vocabulary in
 which no card has unique handling (decided 2026-12-08; the audit lists how each current kind maps). An Effect becomes:
@@ -85,7 +87,7 @@ which no card has unique handling (decided 2026-12-08; the audit lists how each 
 | collect | A card to its player's Collection | `what` (this card) |
 | discard | Cards from a hand or the deck to the discards | `who` (`others`: every other player, each picking their own), `n` |
 | remove | Cards out of a Cob to the discards; taking the Core Destroys the Cob | `what` (this card, another Modifier (the player picks), all Modifiers, Strengthens, cards), `with` (only cards carrying these Elements), `from: the Puck` (a Block's Immediate: the Puck's showing cards; its Core goes with the Destroyed Puck) |
-| place | Cards into a Cob as Strengthen, Enhance or Boost (no `to`: the player picks each slot) | `from` (deck, discards, them), `to` (slot), `n` (from them: all if left out), `with` (from them: only cards carrying these Elements), or `what: this card` (moves this card into the slot; `of: the Puck` puts it in the Puck), or `from: the Collider` with `what: all cards` (the whole facing Cob joins this one and is gone: Spark), or `from: the Puck` with `what` (the Core, cards + `with`): a Block's Immediate takes the Puck's showing cards into this Cob; taking the Core Destroys the Puck |
+| place | Cards into a Cob as Strengthen, Enhance or Boost (no `to`: the player picks each slot) | `from` (deck, discards, them, bank: the player picks n Banked cards to Spend; too few, none), `to` (slot), `n` (from them: all if left out), `with` (from them: only cards carrying these Elements), or `what: this card` (moves this card into the slot; `of: the Puck` puts it in the Puck), or `from: the Collider` with `what: all cards` (the whole facing Cob joins this one and is gone: Spark), or `from: the Puck` with `what` (the Core, cards + `with`): a Block's Immediate takes the Puck's showing cards into this Cob; taking the Core Destroys the Puck |
 | replace | One card in a Cob for another | `what` (this card, the Core, any card: the player picks it after the new card), `from` (deck, discards, them), `pick: choose` |
 | pull | Take cards to use in the chain (a second Pull adds to them); unused ones go to the discards | `from` (deck, discards, or a list the player picks from: collection, deck, discards), `n`, `who: another player` (this player picks who; that player does the rest of the chain, e.g. builds the Replay) |
 | reveal | Show cards to every player | `what` (them, …) |
@@ -96,13 +98,14 @@ which no card has unique handling (decided 2026-12-08; the audit lists how each 
 | redirect | Send the Puck at a player of your choice | at the Immediate step today; `to: the sender` sends it back to whoever sent it (Perfect Echo, retired) |
 | deflect | The Puck careens to another player | at the Immediate step today |
 | bank | A card to a Bank | `what`, `from` |
+| bank | A card to its player's Bank (Bank games) | `from: hand` (they pick it, face up or down), `from: them` (they pick one), `what: a Modifier` + `from: the Puck` (a Block's Immediate), `what: this card` at `WD` (it goes to the Bank instead of the discards) |
 | skip | Skip steps of this Receive (skipping `react` means the Receiver Takes the Hit) | `steps` (automaticHit, react, immediate, unblockable, collide) |
 
 ### Qualities (`is`)
 
 | Quality | Meaning | Settings |
 |---|---|---|
-| gains | Elements or Raw Power | `add: {el: n or Number}`, e.g. `{ "darkness": { "of": "boosts" } }` (+1 Darkness for each Boost); `add: {matching: n}` with `matching: [els]` gives n to the one of those Elements the Cob has after its other gains, if it has exactly one (Orb of Elemental Control) |
+| gains | Elements or Raw Power (`for: your Pucks` / `your Blocks` on a Banked card: it gives the gain to its owner's Cobs; `{ "power": { "of": "banked" } }`: +1 for each card in your Bank) | `add: {el: n or Number}`, e.g. `{ "darkness": { "of": "boosts" } }` (+1 Darkness for each Boost); `add: {matching: n}` with `matching: [els]` gives n to the one of those Elements the Cob has after its other gains, if it has exactly one (Orb of Elemental Control) |
 | totalPower | Total Power is a number or Number (the highest wins) | `v` |
 | unblockable | Can't be Blocked | |
 | firstStrike | Its Collide Effects happen first | |

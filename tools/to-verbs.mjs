@@ -84,6 +84,16 @@ function perNumber(per, n) {
 // kinds that become more than one Effect
 export const SPLIT = {
   sword: e => [{ w: e.w, if: { not: { strengthenedWith: ['earth'] } }, do: 'destroy', what: 'this Cob' }, { w: e.w, do: 'remove', what: 'Strengthens', with: ['earth'] }],
+  // the Bank cards: written whole (their old settings role and n mean something else now)
+  bankDraw: e => [{ w: 'KT', on: e.on, do: 'draw', from: 'deck', n: e.n || 1 }],
+  bankBuff: e => [{ w: 'K', is: 'gains', add: { power: e.n }, for: e.role === 'pong' ? 'your Pucks' : 'your Blocks' }],
+  bankHoard: e => [{ w: 'KT', on: e.on, optional: true, label: `Pull ${e.n || 2} from the deck and Bank 1`, if: { bankRoom: true }, do: 'pull', from: 'deck', n: e.n || 2, then: [{ do: 'bank', from: 'them' }] }],
+  bankDeposit: e => [{ w: 'OP', label: e.label, do: 'bank', from: 'hand' }],
+  bankSave: e => [{ w: 'WD', do: 'bank', what: 'this card' }],
+  bankSteal: e => [{ w: 'IM', do: 'bank', what: 'a Modifier', from: 'the Puck' }],
+  perBank: e => [{ w: 'C', is: 'gains', add: { power: e.n === 1 ? { of: 'banked' } : { of: 'banked', mul: e.n } } }],
+  spendBoosts: e => [{ w: 'OP', label: e.label, do: 'place', from: 'bank', n: e.n, to: 'boost' }],
+  revealDestroy: e => [{ w: 'KR', do: 'destroy', what: 'the Puck' }],
   battleRage: e => [{ w: 'C', is: 'roleIs', role: 'pong' }, { w: 'C', is: 'refuses', to: 'unblockable' }],
   spark: e => [{ w: 'after:redirected', role: 'pong', do: 'place', what: 'all cards', from: 'the Collider', to: 'boost' }, { w: 'after:deflected', role: 'pong', do: 'place', what: 'all cards', from: 'the Collider', to: 'boost' }],
   fog: e => [{ w: 'before:destroying', role: 'block', instead: true, do: 'deflect' }, { w: 'before:redirecting', role: 'block', instead: true, do: 'deflect' }],
