@@ -93,7 +93,7 @@ which no card has unique handling (decided 2026-12-08; the audit lists how each 
 | destroy | A whole Cob | `what` (the Collider, the Puck, this Cob, both); today: the Collider at the Collide (`w` CC, BC, PC; a condition in `if`), this Cob anywhere, the Puck and both at the Immediate step |
 | replay | Rebuild this Cob | `from` (hand, them), `use` (a number, any, all), or `core: them` (a new Cob around the pulled card, Modifiers from the hand if the player wants: Summoning) |
 | cobble | Build a new Cob | `who`, `n`, `pick` (`random` picks for the player); today: an Incoming Puck makes the Receiver Block with `n` random hand cards |
-| redirect | Send the Puck at a player of your choice | at the Immediate step today |
+| redirect | Send the Puck at a player of your choice | at the Immediate step today; `to: the sender` sends it back to whoever sent it (Perfect Echo, retired) |
 | deflect | The Puck careens to another player | at the Immediate step today |
 | bank | A card to a Bank | `what`, `from` |
 | skip | Skip steps of this Receive (skipping `react` means the Receiver Takes the Hit) | `steps` (automaticHit, react, immediate, unblockable, collide) |
@@ -113,6 +113,7 @@ which no card has unique handling (decided 2026-12-08; the audit lists how each 
 | strengthenRule | How Strengthens count | `multiply` with `els` (a list or `all`), or `noElementPower: true` |
 | immovable / unstoppable | (engine flags, being folded into triggers) | |
 | copies | At the Collide, the Collider's Always Effects count as this Cob's too (Mimic) | `what: "the Collider's Always Effects"` |
+| copies (a card) | This card is a copy of the Collider's showing Core, Effects and all (Clone, retired) | `what: "the Collider's Core"` |
 | roleIs | The other cards' Effects in this Cob count only in that Role (Battle Rage: Puck; a Block's Immediates then don't happen) | `role` (pong, block) |
 | destroyed | This Cob is Destroyed (when its `if` holds), as soon as it's on the table and at the Collide (Paladin: if with Darkness) | `if` |
 | onlySlots | This Cob's Modifiers may use only these slots (Blizzard: only Boosts) | `slots` (strengthen, enhance, boost) |

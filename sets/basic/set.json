@@ -9,7 +9,8 @@
    "effects": [
     {
      "w": "C",
-     "k": "clone"
+     "is": "copies",
+     "what": "the Collider's Core"
     }
    ]
   },
@@ -30,7 +31,8 @@
    "effects": [
     {
      "w": "IM",
-     "k": "echo"
+     "do": "redirect",
+     "to": "the sender"
     }
    ],
    "art": ["art/perfect-echo.webp",0,0]
