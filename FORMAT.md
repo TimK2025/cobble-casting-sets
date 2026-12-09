@@ -40,7 +40,7 @@ Overlay cards (`kind: overlay`) carry `id` (the card they change), `fx` and `eff
 Each Effect is `{ w, k, ... }`:
 
 - `w` (when): `C` continuous, `P` Puck only, `B` Block only, `CC` continuous and at the Collide, `BC`, `PC`,
-  `IN` incoming Puck, `IM` Immediate (Block), `PL` On-Play, `OP` optional On-Play, `WD` when Destroyed;
+  `IN` incoming Puck, `IM` Immediate (Block), `PL` Play, `OP` optional Play, `WD` when Destroyed;
   Bank: `K` while Banked, `KT` Bank trigger (`on`), `KC` Bank Collide, `KR` when Revealed.
 - `k` (kind): what happens, e.g. `add` (with `add: {element: n}` and optionally `per`), `set`, `destroys`,
   `destroyedBy`, `unblockable`, `redirect`, `deflect`, … The engine refuses a kind it does not know.
