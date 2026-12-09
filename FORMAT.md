@@ -84,19 +84,19 @@ which no card has unique handling (decided 2026-12-08; the audit lists how each 
 | draw | Cards to a hand | `who`, `what` (a named card, e.g. `this card`) or `from` (deck, discards) + `n` |
 | collect | A card to its player's Collection | `what` (this card) |
 | discard | Cards from a hand or the deck to the discards | `who` (`others`: every other player, each picking their own), `n` |
-| remove | Cards out of a Cob to the discards; taking the Core Destroys the Cob | `what` (this card, another Modifier (the player picks), all Modifiers, Strengthens), `with` (only cards carrying these Elements) |
-| place | Cards into a Cob as Strengthen, Enhance or Boost (no `to`: the player picks each slot) | `from` (deck, discards, them), `to` (slot), `n` (from them: all if left out), `with` (from them: only cards carrying these Elements), or `what: this card` (moves this card into the slot) |
+| remove | Cards out of a Cob to the discards; taking the Core Destroys the Cob | `what` (this card, another Modifier (the player picks), all Modifiers, Strengthens, cards), `with` (only cards carrying these Elements), `from: the Puck` (a Block's Immediate: the Puck's showing cards; its Core goes with the Destroyed Puck) |
+| place | Cards into a Cob as Strengthen, Enhance or Boost (no `to`: the player picks each slot) | `from` (deck, discards, them), `to` (slot), `n` (from them: all if left out), `with` (from them: only cards carrying these Elements), or `what: this card` (moves this card into the slot; `of: the Puck` puts it in the Puck), or `from: the Puck` with `what` (the Core, cards + `with`): a Block's Immediate takes the Puck's showing cards into this Cob; taking the Core Destroys the Puck |
 | replace | One card in a Cob for another | `what` (this card, the Core, any card: the player picks it after the new card), `from` (deck, discards, them), `pick: choose` |
 | pull | Take cards to use in the chain (a second Pull adds to them); unused ones go to the discards | `from`, `n` |
 | reveal | Show cards to every player | `what` (them, …) |
 | peek | Show cards to one player, then they go back | `what`, `who` |
 | destroy | A whole Cob | `what` (the Collider, the Puck, this Cob, both); today: the Collider at the Collide (`w` CC, BC, PC; a condition in `if`), this Cob anywhere, the Puck and both at the Immediate step |
 | replay | Rebuild this Cob | `from` (hand, them), `who` |
-| cobble | Build a new Cob | `from`, `pick` (`random` picks for the player) |
+| cobble | Build a new Cob | `who`, `n`, `pick` (`random` picks for the player); today: an Incoming Puck makes the Receiver Block with `n` random hand cards |
 | redirect | Send the Puck at a player of your choice | at the Immediate step today |
 | deflect | The Puck careens to another player | at the Immediate step today |
 | bank | A card to a Bank | `what`, `from` |
-| skip | Skip a step of the Rally | `step` (automaticHit, react, immediate, unblockable, collide) |
+| skip | Skip steps of this Receive (skipping `react` means the Receiver Takes the Hit) | `steps` (automaticHit, react, immediate, unblockable, collide) |
 
 ### Qualities (`is`)
 
