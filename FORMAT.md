@@ -85,13 +85,13 @@ which no card has unique handling (decided 2026-12-08; the audit lists how each 
 | collect | A card to its player's Collection | `what` (this card) |
 | discard | Cards from a hand or the deck to the discards | `who` (`others`: every other player, each picking their own), `n` |
 | remove | Cards out of a Cob to the discards; taking the Core Destroys the Cob | `what` (this card, another Modifier (the player picks), all Modifiers, Strengthens, cards), `with` (only cards carrying these Elements), `from: the Puck` (a Block's Immediate: the Puck's showing cards; its Core goes with the Destroyed Puck) |
-| place | Cards into a Cob as Strengthen, Enhance or Boost (no `to`: the player picks each slot) | `from` (deck, discards, them), `to` (slot), `n` (from them: all if left out), `with` (from them: only cards carrying these Elements), or `what: this card` (moves this card into the slot; `of: the Puck` puts it in the Puck), or `from: the Puck` with `what` (the Core, cards + `with`): a Block's Immediate takes the Puck's showing cards into this Cob; taking the Core Destroys the Puck |
+| place | Cards into a Cob as Strengthen, Enhance or Boost (no `to`: the player picks each slot) | `from` (deck, discards, them), `to` (slot), `n` (from them: all if left out), `with` (from them: only cards carrying these Elements), or `what: this card` (moves this card into the slot; `of: the Puck` puts it in the Puck), or `from: the Collider` with `what: all cards` (the whole facing Cob joins this one and is gone: Spark), or `from: the Puck` with `what` (the Core, cards + `with`): a Block's Immediate takes the Puck's showing cards into this Cob; taking the Core Destroys the Puck |
 | replace | One card in a Cob for another | `what` (this card, the Core, any card: the player picks it after the new card), `from` (deck, discards, them), `pick: choose` |
-| pull | Take cards to use in the chain (a second Pull adds to them); unused ones go to the discards | `from`, `n` |
+| pull | Take cards to use in the chain (a second Pull adds to them); unused ones go to the discards | `from` (deck, discards, or a list the player picks from: collection, deck, discards), `n`, `who: another player` (this player picks who; that player does the rest of the chain, e.g. builds the Replay) |
 | reveal | Show cards to every player | `what` (them, …) |
 | peek | Show cards to one player, then they go back | `what`, `who` |
 | destroy | A whole Cob | `what` (the Collider, the Puck, this Cob, both); today: the Collider at the Collide (`w` CC, BC, PC; a condition in `if`), this Cob anywhere, the Puck and both at the Immediate step |
-| replay | Rebuild this Cob | `from` (hand, them), `who` |
+| replay | Rebuild this Cob | `from` (hand, them), `use` (a number, any, all), or `core: them` (a new Cob around the pulled card, Modifiers from the hand if the player wants: Summoning) |
 | cobble | Build a new Cob | `who`, `n`, `pick` (`random` picks for the player); today: an Incoming Puck makes the Receiver Block with `n` random hand cards |
 | redirect | Send the Puck at a player of your choice | at the Immediate step today |
 | deflect | The Puck careens to another player | at the Immediate step today |
@@ -102,18 +102,20 @@ which no card has unique handling (decided 2026-12-08; the audit lists how each 
 
 | Quality | Meaning | Settings |
 |---|---|---|
-| gains | Elements or Raw Power | `add: {el: n or Number}`, e.g. `{ "darkness": { "of": "boosts" } }` (+1 Darkness for each Boost) |
+| gains | Elements or Raw Power | `add: {el: n or Number}`, e.g. `{ "darkness": { "of": "boosts" } }` (+1 Darkness for each Boost); `add: {matching: n}` with `matching: [els]` gives n to the one of those Elements the Cob has after its other gains, if it has exactly one (Orb of Elemental Control) |
 | totalPower | Total Power is a number or Number (the highest wins) | `v` |
 | unblockable | Can't be Blocked | |
 | firstStrike | Its Collide Effects happen first | |
-| refuses | A verb can't apply to this Cob: today `to: destroy` (Immune to the Collider's Destroy) | `to` |
+| refuses | Something can't apply to this Cob: `to: destroy` (Immune to the Collider's Destroy), `to: unblockable` (it is never Unblockable: Battle Rage) | `to` |
 | destroyedBy | Destroyed at the Collide: by a Collider with the Element `el` (also as soon as this Cob has it itself), or when its `if` holds | `el` |
 | colliderGains / colliderLoses | At the Collide the opposing Cob gains (`n`, default 1) / loses all of an Element | `el`, `n` |
 | colliderShift | The opposing Cob's Element X counts as Y | `from`, `to` |
 | strengthenRule | How Strengthens count | `multiply` with `els` (a list or `all`), or `noElementPower: true` |
 | immovable / unstoppable | (engine flags, being folded into triggers) | |
-| copiesEffects | Gains the opposing Cob's Effects of a timing | `from`, `w` |
-| roleIs | Its Effects count as Puck (or Block) Effects | `role` |
+| copies | At the Collide, the Collider's Always Effects count as this Cob's too (Mimic) | `what: "the Collider's Always Effects"` |
+| roleIs | The other cards' Effects in this Cob count only in that Role (Battle Rage: Puck; a Block's Immediates then don't happen) | `role` (pong, block) |
+| destroyed | This Cob is Destroyed (when its `if` holds), as soon as it's on the table and at the Collide (Paladin: if with Darkness) | `if` |
+| onlySlots | This Cob's Modifiers may use only these slots (Blizzard: only Boosts) | `slots` (strengthen, enhance, boost) |
 
 ### Chains, references, triggers
 

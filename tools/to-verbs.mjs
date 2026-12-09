@@ -47,6 +47,12 @@ export const REWRITE = {
   shift: e => ({ is: 'colliderShift', from: e.from, to: e.to }),
   mulStr: e => ({ is: 'strengthenRule', multiply: e.f, els: e.els }),
   noStrElPower: e => ({ is: 'strengthenRule', noElementPower: true }),
+  selfDestruct: e => ({ is: 'destroyed' }),
+  mimic: e => ({ is: 'copies', what: "the Collider's Always Effects" }),
+  orb: e => ({ is: 'gains', add: { matching: 3 }, matching: ['earth', 'air', 'fire', 'water'] }),
+  onlyBoosts: e => ({ is: 'onlySlots', slots: ['boost'] }),
+  wish: e => ({ do: 'pull', who: 'another player', from: 'deck', n: 5, then: [{ do: 'replay', from: 'them', use: 'all' }] }),
+  summoning: e => ({ do: 'pull', from: ['collection', 'deck', 'discards'], n: 1, then: [{ do: 'replay', core: 'them' }] }),
   fairy: e => ({ do: 'remove', what: 'all Modifiers', then: [{ do: 'place', from: 'discards', n: 1, to: 'enhance' }, { do: 'place', from: 'deck', n: 1, to: 'strengthen' }] }),
   boggart: e => ({ do: 'pull', from: 'discards', n: 5, then: [{ do: 'replay', from: 'them' }] }),
   snowball: e => ({ do: 'place', from: 'deck', n: { of: 'boosts' }, to: 'boost' }),
@@ -78,6 +84,8 @@ function perNumber(per, n) {
 // kinds that become more than one Effect
 export const SPLIT = {
   sword: e => [{ w: e.w, if: { not: { strengthenedWith: ['earth'] } }, do: 'destroy', what: 'this Cob' }, { w: e.w, do: 'remove', what: 'Strengthens', with: ['earth'] }],
+  battleRage: e => [{ w: 'C', is: 'roleIs', role: 'pong' }, { w: 'C', is: 'refuses', to: 'unblockable' }],
+  spark: e => [{ w: 'after:redirected', role: 'pong', do: 'place', what: 'all cards', from: 'the Collider', to: 'boost' }, { w: 'after:deflected', role: 'pong', do: 'place', what: 'all cards', from: 'the Collider', to: 'boost' }],
   fog: e => [{ w: 'before:destroying', role: 'block', instead: true, do: 'deflect' }, { w: 'before:redirecting', role: 'block', instead: true, do: 'deflect' }],
   hydra: e => [{ w: 'after:redirected', role: 'pong', do: 'place', from: 'deck', n: 1, to: 'boost' }, { w: 'after:deflected', role: 'pong', do: 'place', from: 'deck', n: 1, to: 'boost' }],
 };
