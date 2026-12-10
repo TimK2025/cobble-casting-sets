@@ -116,7 +116,7 @@ which no card has unique handling (decided 2026-12-08; the audit lists how each 
 | colliderGains / colliderLoses | At the Collide the opposing Cob gains (`n`, default 1) / loses all of an Element | `el`, `n` |
 | colliderShift | The opposing Cob's Element X counts as Y | `from`, `to` |
 | strengthenRule | How Strengthens count | `multiply` with `els` (a list or `all`), or `noElementPower: true` |
-| immovable / unstoppable | (engine flags, being folded into triggers) | |
+| immovable / unstoppable | (engine flags, being folded into triggers; Immovable Object, retired) | |
 | copies | At the Collide, the Collider's Always Effects count as this Cob's too (Mimic) | `what: "the Collider's Always Effects"` |
 | copies (a card) | This card is a copy of the Collider's showing Core, Effects and all (Clone, retired) | `what: "the Collider's Core"` |
 | roleIs | The other cards' Effects in this Cob count only in that Role (Battle Rage: Puck; a Block's Immediates then don't happen) | `role` (pong, block) |
