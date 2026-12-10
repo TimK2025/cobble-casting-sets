@@ -70,7 +70,9 @@ Each Effect is `{ w, do, ... }` (a verb) or `{ w, is, ... }` (a quality). The en
 (lacks any of them), `power: n` (at least n), `unblockable: true`.
 
 A list may name a Turning in place of its Elements: `cosmic` (Light, Darkness), `foundational` (Space, Time, Force),
-`alchemical` (Fire, Air, Cold, Water, Earth).
+`alchemical` (Fire, Air, Cold, Water, Earth). It may also name a Realm (lower case, e.g. `magic`) or a set (its code,
+e.g. `S1`): a Cob carries a Realm or a set when its Core does, so `against: ["magic"]` reads "Destroys Magic", meaning
+Magic-Core Cobs.
 
 ## The verb vocabulary
 
