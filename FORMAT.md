@@ -149,11 +149,15 @@ which no card has unique handling (decided 2026-12-08; the audit lists how each 
 
 ### Numbers
 
+Power means every Element icon and Raw Power icon together; Raw Power means the Raw Power icons alone, and
+Total Power is all of a Cob's Power (Tim, 2026-12-11).
+
+
 Any count or amount (`n`, `add` values, `v`) may be a plain number or a Number:
 `{ of: <reference>, div?, mul?, round?: "down"|"up", min?, max? }`, where `min` and `max` may themselves be Numbers.
 References: `puckTotalPower`, `colliderTotalPower`, `cardsInThisCob`, `boosts`, `modifiers`, `strengthens`,
 `enhances`, `sharedElements` (Elements this Cob and the Collider both have), and with an Element (`el`):
 `structureElements` (the Element in the Core and Strengthens), `colliderElements`, `strengthenElements` (without
 `el`: all the Strengthens' Elements); `banked`, `heldCards`, `them` (cards a Pull took), `removed` (cards the last Remove took),
-`itsRawPower` (the card last acted on). Example (Energy Drain): `{ of: "puckTotalPower", div: 3, round: "down",
+`itsPower` (the Power printed on the card last acted on: all its Structure icons). Example (Energy Drain): `{ of: "puckTotalPower", div: 3, round: "down",
 max: { of: "cardsInThisCob" } }`. Numbers replace the old `per` and `perCard`.
