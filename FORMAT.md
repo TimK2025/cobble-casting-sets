@@ -52,9 +52,9 @@ Each Effect is `{ w, do, ... }` (a verb) or `{ w, is, ... }` (a quality). The en
 
 | Key | Holds when |
 |---|---|
-| against: [els] | the opposing Cob has any of them |
-| againstAll: [els] | the opposing Cob has all of them |
-| except: [els] | nothing faces this Cob, or the opposing Cob has none of them |
+| against: [els] | the Collider has any of them |
+| againstAll: [els] | the Collider has all of them |
+| except: [els] | nothing faces this Cob, or the Collider has none of them |
 | with: [els] | this Cob has any of them |
 | withAll: [els] | this Cob has all of them |
 | boosted: true | this Cob has a Boost |
@@ -113,8 +113,8 @@ which no card has unique handling (decided 2026-12-08; the audit lists how each 
 | firstStrike | Its Collide Effects happen first | |
 | refuses | Something can't apply to this Cob: `to: destroy` (Immune to the Collider's Destroy), `to: unblockable` (it is never Unblockable: Battle Rage) | `to` |
 | destroyedBy | Destroyed at the Collide: by a Collider with the Element `el` (also as soon as this Cob has it itself), or when its `if` holds | `el` |
-| colliderGains / colliderLoses | At the Collide the opposing Cob gains (`n`, default 1) / loses all of an Element | `el`, `n` |
-| colliderShift | The opposing Cob's Element X counts as Y | `from`, `to` |
+| colliderGains / colliderLoses | At the Collide the Collider gains (`n`, default 1) / loses all of an Element | `el`, `n` |
+| colliderShift | The Collider's Element X counts as Y | `from`, `to` |
 | strengthenRule | How Strengthens count | `multiply` with `els` (a list or `all`), or `noElementPower: true` |
 | immovable / unstoppable | (engine flags, being folded into triggers; Immovable Object, retired) | |
 | copies | At the Collide, the Collider's Always Effects count as this Cob's too (Mimic) | `what: "the Collider's Always Effects"` |
