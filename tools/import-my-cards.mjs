@@ -37,23 +37,25 @@ for (const line of fs.readFileSync(input, 'utf8').trim().split('\n')) {
   if (!hit) {
     const code = RELEASE_SET[c.release] || c.release;
     if (!sets[code]) { console.log(`NEW ${id} (${when}): no set for release ${c.release}; skipped`); continue; }
-    console.log(`NEW ${id} (${when}) → ${code}: needs its rules Effects written`);
+    console.log(`NEW ${id} (${when}) → ${code}: needs its rules Effects written; its old printed text, for reference:`);
+    for (const [k, t] of fx) console.log(`    ${k}: ${t}`);
     review.push(id);
-    if (write) { sets[code].push({ id, name: c.name, type: c.type, rarity: c.rarity, jumbo: false, comp: c.comp, fx, ...(c.lay ? { lay: c.lay } : {}), ...(c.flavor ? { flavor: c.flavor } : {}) }); changed.add(code); }
+    if (write) { sets[code].push({ id, name: c.name, type: c.type, rarity: c.rarity, jumbo: false, comp: c.comp, ...(c.lay ? { lay: c.lay } : {}), ...(c.flavor ? { flavor: c.flavor } : {}) }); changed.add(code); }
     continue;
   }
   const [code, i] = hit, s = sets[code][i], diffs = [];
   for (const k of ['name', 'comp', 'rarity', 'lay']) if (!same(c[k], s[k]) && !(k === 'lay' && !c.lay && !s.lay)) diffs.push(k);
-  if (!same(fx, s.fx)) diffs.push('fx');
   if (c.flavor && c.flavor !== (s.flavor || '')) diffs.push('flavor');
   if (!diffs.length) continue;
   console.log(`${id} (${code}, edited ${when}): ${diffs.join(', ')}`);
-  for (const k of diffs) console.log(`    ${k}: ${JSON.stringify(k === 'fx' ? s.fx : s[k])}\n    ${' '.repeat(k.length)}→ ${JSON.stringify(k === 'fx' ? fx : c[k])}`);
-  if (diffs.includes('fx') || diffs.includes('comp')) review.push(id);
-  if (write) { for (const k of diffs) if (k === 'fx') s.fx = fx; else s[k] = c[k]; changed.add(code); }
+  for (const k of diffs) console.log(`    ${k}: ${JSON.stringify(s[k])}\n    ${' '.repeat(k.length)}→ ${JSON.stringify(c[k])}`);
+  if (diffs.includes('comp')) review.push(id);
+  if (write) { for (const k of diffs) s[k] = c[k]; changed.add(code); }
 }
 // a card from the Card Editor (sets): the whole card, in the sets format
-function setsCard({ set: code, card: c, savedAt }) {
+function setsCard({ set: code, card, savedAt }) {
+  // printed lines are written from Effects (sets no longer store them); a card saved before that may still carry fx
+  const c = { ...card }; delete c.fx;
   if (only && !only.has(c.id)) return;
   const when = savedAt ? new Date(savedAt).toISOString().slice(0, 10) : '?';
   const hit = where[c.id];
@@ -69,7 +71,6 @@ function setsCard({ set: code, card: c, savedAt }) {
   if (!diffs.length) return;
   console.log(`${c.id} (${code}, edited ${when}): ${diffs.join(', ')}`);
   for (const k of diffs) console.log(`    ${k}: ${JSON.stringify(s[k])}\n    ${' '.repeat(k.length)}→ ${JSON.stringify(c[k])}`);
-  if (diffs.includes('fx') && !diffs.includes('effects')) review.push(c.id);
   if (write) { sets[code][hit[1]] = c; changed.add(code); }
 }
 

@@ -29,11 +29,13 @@ Rules fields, read by the engine:
 | effects | What the card does, as Effect objects (below) |
 | training, standard, tutorial, rink, jumbo | Which pools and decks it belongs to |
 
-Visual layer, never read by the rules: `fx` (Effect lines as printed, `[kind, text]` with `{{icon}}` tokens),
-`lay` (Element grid), `art`, `flavor`, `idea`, `net`, `standardRarity` (a Training card's rarity when drafted into
+Visual layer, never read by the rules: `lay` (Element grid), `art`, `flavor`, `idea`, `net`, `standardRarity` (a Training card's rarity when drafted into
 Standard).
 
-Overlay cards (`kind: overlay`) carry `id` (the card they change), `fx` and `effects`, which are added to it.
+Overlay cards (`kind: overlay`) carry `id` (the card they change) and `effects`, which are added to it.
+
+A card's printed Effect lines are not stored: every front end writes them from `effects` with the game's phrasing
+templates (narrate/printed.js in the game repository), so changing a card's Effects changes its text.
 
 ## Effects
 
