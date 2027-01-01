@@ -50,6 +50,30 @@
     }
    ],
    "art": ["art/immovable-object.webp",49,91]
+  },
+  "Death Ward": {
+   "effects": [
+    {
+     "w": "before:destroyed",
+     "role": "block",
+     "if": {
+      "boosted": true
+     },
+     "instead": true,
+     "do": "remove",
+     "what": "a Boost",
+     "then": [
+      {
+       "do": "draw",
+       "what": "this card"
+      },
+      {
+       "do": "replay"
+      }
+     ]
+    }
+   ],
+   "art": ["art/death-ward.webp",0,91]
   }
  }
 }
